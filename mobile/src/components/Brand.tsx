@@ -1,0 +1,5 @@
+import { CalendarCheck2 } from 'lucide-react-native';
+import { StyleSheet, Text, View } from 'react-native';
+export function BrandMark({large=false}:{large?:boolean}){return <View style={[s.mark,large&&s.large]}><CalendarCheck2 color="#fff" size={large?37:23} strokeWidth={2.1}/></View>}
+export function BrandLogo({large=false}:{large?:boolean}){return <View style={[s.logo,large&&s.logoLarge]}><BrandMark large={large}/><View><Text style={[s.name,large&&s.nameLarge]}>Leave Planner</Text><Text style={[s.pro,large&&s.proLarge]}>PRO · PEOPLE OPERATIONS</Text></View></View>}
+const s=StyleSheet.create({logo:{flexDirection:'row',alignItems:'center',gap:9},logoLarge:{gap:15},mark:{width:37,height:37,borderRadius:11,backgroundColor:'#514d8d',alignItems:'center',justifyContent:'center'},large:{width:68,height:68,borderRadius:21},name:{fontSize:16,fontWeight:'800',letterSpacing:-.5,color:'#25263b'},nameLarge:{fontSize:26,letterSpacing:-.9},pro:{fontSize:7,fontWeight:'800',letterSpacing:1.4,color:'#8582b4',marginTop:3},proLarge:{fontSize:9,letterSpacing:2,marginTop:6}});

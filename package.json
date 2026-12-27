@@ -4,6 +4,8 @@
   "workspaces": ["mobile"],
   "scripts": {
     "dev": "npm run start --workspace mobile",
-    "start": "npm run start --workspace mobile"
+    "start": "npm run start --workspace mobile",
+    "dev:mobile": "npm run start --workspace mobile",
+    "typecheck": "npm run typecheck --workspace mobile"
   }
 }
