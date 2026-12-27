@@ -10,8 +10,8 @@ Leave Planner Pro is being delivered in three phases. This repository keeps one 
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| **1 — Backend foundation** | Shared API, simple persistent local data store, validation, leave request and approval routes, and separate module folders for each screen area. | Implemented locally |
-| **2 — Web application** | Responsive frontend screens, professional brand artwork, startup splash, dashboard, leave workflows, calendar, admin screens, and reports. Shared API connection remains a follow-up. | In progress |
+| **1 — Backend foundation** | Shared API, persistent local data store, validation, leave request and approval routes, and separate module folders for each screen area. | Implemented |
+| **2 — Web application** | Dedicated responsive module screens, professional brand artwork, startup splash, dashboard, leave workflows, calendar, admin screens, reports, and shared API integration with offline cache fallback. | Implemented |
 | **3 — Mobile application** | Independent Expo app, mobile-first leave request and calendar flows, connected to the same API. | Planned |
 
 ## Repository layout
@@ -47,7 +47,9 @@ The web workspace now has dedicated navigation screens for:
 - Employee directory, Employee profile, Team availability, Leave balances, Public holidays, and Leave policies.
 - Reports, Notifications, Audit logs, User management, Organization settings, Backup & restore, and Help & documentation.
 
-The left navigation follows the supplied enterprise calendar reference. The custom `web/public/leaveplanner-logo.svg` is used in the sidebar and organization screen; the startup splash displays the same large logo with an animated loading indicator. The sidebar logo links to the project repository. Run the web app locally at `http://localhost:5173`.
+The left navigation follows the supplied enterprise calendar reference. The custom `web/public/leaveplanner-logo.svg` is used in the sidebar, browser tab icon, and organization screen; the startup splash displays the same large logo with an animated loading indicator. The sidebar logo links to the project repository. Run the web app locally at `http://localhost:5173`.
+
+When the API is running, the web client loads and saves employees, leave requests, approvals, holidays, leave policies, balances, roles, organization settings, notifications, and audit events through that shared service. If the API is unavailable, the demo opens with its local browser cache and labels that mode in the header.
 
 ## Phase 1: shared backend
 
@@ -139,7 +141,7 @@ Copy the matching `.env.example` file to a local env file when setting up a depl
 | File | Variables |
 | --- | --- |
 | `backend/.env.example` | `PORT`, optional `DATA_FILE` for the JSON store location. |
-| `web/.env.example` | `VITE_API_URL`, to be used when the web app is connected to the API in Phase 2. |
+| `web/.env.example` | `VITE_API_URL`, the shared backend URL (defaults to `http://localhost:4000`). |
 | `mobile/.env.example` | `EXPO_PUBLIC_API_URL`, for the shared API host. |
 
 ## Web branding and app URL
@@ -150,7 +152,7 @@ The web header should use the Leave Planner Pro identity and a professional logo
 
 Phase 1 stores API data in `backend/data/leave-planner.json` by default and creates the file when the API first saves a record. This lightweight store is intended for local development and the initial workflow phase. Before a multi-user production launch, replace it with a database such as PostgreSQL/Supabase, add authentication, enforce role permissions on the server, configure backups, and set an explicit allowed-origin list. The current role and actor fields are demonstration values, not production security.
 
-The existing web demonstration stores its own sample workspace in browser `localStorage`. Connecting it to this shared API is Phase 2 work; until then, the browser demo and backend JSON store are separate data sources.
+The web app caches its last workspace snapshot in browser `localStorage` for offline access. With the backend running, API records are the shared source for leave, employee, policy, holiday, user-role, settings, notification, and audit changes. Backup and restore currently operate on the browser snapshot.
 
 ## Deployment outline
 
