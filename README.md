@@ -30,7 +30,14 @@ Leave-Planner-PRO/
 
 ### Git branch plan
 
-The intended branches are `backend`, `web`, and `mobile`. The backend branch contains the shared API work; the web branch contains the web client; and the mobile branch contains the mobile client. Keep this root README as the one shared project guide on every branch. Branches should be created from the project repository so existing remote history is preserved.
+The repository has four branches:
+
+- [`main`](https://github.com/haroondhanyal/Leave-Planner-PRO/tree/main) keeps the integrated workspace with all three folders.
+- [`backend`](https://github.com/haroondhanyal/Leave-Planner-PRO/tree/backend) keeps the backend project folder.
+- [`web`](https://github.com/haroondhanyal/Leave-Planner-PRO/tree/web) keeps the web project folder.
+- [`mobile`](https://github.com/haroondhanyal/Leave-Planner-PRO/tree/mobile) keeps the mobile project folder.
+
+Each branch keeps this same root README. The three app branches contain only their app folder, so their changes stay separate while `main` remains the integrated project view.
 
 ## Phase 1: shared backend
 
@@ -104,6 +111,8 @@ npm run dev
 ```
 
 The API listens on `http://localhost:4000`; the web app listens on `http://localhost:5173`. Check the API at `http://localhost:4000/api/health`.
+
+On an isolated app branch, install dependencies with `npm install` and run `npm run dev` from the repository root. That branch's root script starts its one app: the API on `backend`, Vite on `web`, or Expo on `mobile`.
 
 Run the separate mobile client:
 
