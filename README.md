@@ -53,6 +53,14 @@ The left navigation follows the supplied enterprise calendar reference. The cust
 
 When the API is running, the web client loads and saves employees, leave requests, approvals, holidays, leave policies, balances, roles, organization settings, notifications, and audit events through that shared service. If the API is unavailable, the demo opens with its local browser cache and labels that mode in the header.
 
+### Demo workspace data
+
+The local demo starts with nine employees across Design, Engineering, Finance, People & Culture, Marketing, Operations, and Sales. It includes 13 leave records with approved, pending, and rejected decisions spread through the current year, plus example holidays for New Year's Day and Pakistan Day. The six starting leave policies are Annual, Sick, Unpaid, Special, Parental, and Compensatory Off.
+
+The module screens use that same dataset: the overview charts summarize approved leave days, request lists show their real statuses, team availability and calendars use the leave dates, leave balances subtract approved days, reports group activity by department, and notification/audit views use the request history as demo activity. Employee profiles, role assignment, and account login are linked to the same employee records. New local demo records were added without replacing existing request decisions.
+
+Use `sofia.chen@northstar.studio` with password `leavepro` for the HR demo, or `arjun@company.com` with `leavepro` for the employee demo. HR can assign another role from **User management**. Newly added employee accounts start with the demo password `leavepro`; each account can update it from **Account & preferences → Security**.
+
 ## Phase 3: mobile application
 
 The Expo app is a separate client for the same API and has five mobile-first tabs:
