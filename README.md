@@ -1,8 +1,10 @@
-# Leave Planner Pro
+<div align="center">
+  <img src="https://raw.githubusercontent.com/haroondhanyal/Leave-Planner-PRO/main/web/public/leaveplanner-logo.svg" alt="Leave Planner Pro — leave and people operations" width="520" />
+  <p><strong>Leave, people, and team availability — together in one workspace.</strong></p>
+  <p><a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/main">Main</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/web">Web</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/mobile">Mobile</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/backend">Backend</a></p>
+</div>
 
-**A clear, reliable leave planning workspace for employees, managers, and HR teams.**
-
-[Project repository](https://github.com/haroondhanyal/Leave-Planner-PRO) · **Live app:** _deployment URL will be added after the web branch is deployed._
+[Project repository](https://github.com/haroondhanyal/Leave-Planner-PRO) · [Local web app](http://localhost:5173) · **Live deployment:** _URL pending deployment._
 
 Leave Planner Pro is being delivered in three phases. This repository keeps one shared API/backend and independent web and mobile clients. The project is designed around the supplied leave calendar and request screen references, with a clean enterprise workspace, readable leave status colors, and a simple path through employee leave requests.
 
@@ -10,9 +12,9 @@ Leave Planner Pro is being delivered in three phases. This repository keeps one 
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| **1 — Backend foundation** | Shared API, simple persistent local data store, validation, leave request and approval routes, and separate module folders for each screen area. | Implemented locally |
-| **2 — Web application** | Complete responsive web app, professional logo/brand, dashboard, leave workflows, calendar, admin screens, reports, and connection to the shared API. | Planned |
-| **3 — Mobile application** | Independent Expo app, mobile-first leave request and calendar flows, connected to the same API. | Planned |
+| **1 — Backend foundation** | Shared API, persistent local data store, validation, leave request and approval routes, and separate module folders for each screen area. | Implemented |
+| **2 — Web application** | Dedicated responsive module screens, professional brand artwork, startup splash, dashboard, leave workflows, calendar, admin screens, reports, and shared API integration with offline cache fallback. | Implemented |
+| **3 — Mobile application** | Independent Expo app with leave dashboard, request form, team calendar, request history, profile, offline cache, and shared API connection. | Implemented |
 
 ## Repository layout
 
@@ -38,6 +40,30 @@ The repository has four branches:
 - [`mobile`](https://github.com/haroondhanyal/Leave-Planner-PRO/tree/mobile) keeps the mobile project folder.
 
 Each branch keeps this same root README. The three app branches contain only their app folder, so their changes stay separate while `main` remains the integrated project view.
+
+## Phase 2: web application screens
+
+The web workspace now has dedicated navigation screens for:
+
+- Overview dashboard, My leave, Apply for leave, My calendar, Leave requests, and Approvals.
+- Employee directory, Employee profile, Team availability, Leave balances, Public holidays, and Leave policies.
+- Reports, Notifications, Audit logs, User management, Organization settings, Backup & restore, and Help & documentation.
+
+The left navigation follows the supplied enterprise calendar reference. The custom `web/public/leaveplanner-logo.svg` is used in the sidebar, browser tab icon, and organization screen; the startup splash displays the same large logo with an animated loading indicator. The sidebar logo links to the project repository. Run the web app locally at `http://localhost:5173`.
+
+When the API is running, the web client loads and saves employees, leave requests, approvals, holidays, leave policies, balances, roles, organization settings, notifications, and audit events through that shared service. If the API is unavailable, the demo opens with its local browser cache and labels that mode in the header.
+
+## Phase 3: mobile application
+
+The Expo app is a separate client for the same API and has five mobile-first tabs:
+
+- **Home:** leave balance, pending requests, current team absences, and quick navigation.
+- **Calendar:** month navigation, date selection, and leave events.
+- **Apply:** leave category, date range, working-day preview, full/half day, first/second half, emergency flag, reason, and away contact.
+- **Requests:** search and status filters with request details.
+- **Profile:** employee details, leave totals, connection state, and help.
+
+The mobile startup screen shows the Leave Planner Pro brand while employee and leave data load. The client caches its last synced employee and leave data with AsyncStorage and uses that cache when the API is offline. A physical phone must use a computer/LAN address for the API instead of `localhost`.
 
 ## Phase 1: shared backend
 
@@ -117,8 +143,10 @@ On an isolated app branch, install dependencies with `npm install` and run `npm 
 Run the separate mobile client:
 
 ```sh
-npm run start --workspace mobile
+npm run dev:mobile
 ```
+
+Start `npm run dev:backend` in another terminal first for shared API sync. Expo displays a QR code for opening the app in Expo Go, and its terminal shortcuts start iOS or Android simulators. Use `npm run android --workspace mobile` or `npm run ios --workspace mobile` when the matching simulator is installed.
 
 For a physical phone, set `EXPO_PUBLIC_API_URL` to an API host reachable from that phone. `localhost` on a phone points to the phone itself.
 
@@ -129,7 +157,7 @@ Copy the matching `.env.example` file to a local env file when setting up a depl
 | File | Variables |
 | --- | --- |
 | `backend/.env.example` | `PORT`, optional `DATA_FILE` for the JSON store location. |
-| `web/.env.example` | `VITE_API_URL`, to be used when the web app is connected to the API in Phase 2. |
+| `web/.env.example` | `VITE_API_URL`, the shared backend URL (defaults to `http://localhost:4000`). |
 | `mobile/.env.example` | `EXPO_PUBLIC_API_URL`, for the shared API host. |
 
 ## Web branding and app URL
@@ -140,7 +168,7 @@ The web header should use the Leave Planner Pro identity and a professional logo
 
 Phase 1 stores API data in `backend/data/leave-planner.json` by default and creates the file when the API first saves a record. This lightweight store is intended for local development and the initial workflow phase. Before a multi-user production launch, replace it with a database such as PostgreSQL/Supabase, add authentication, enforce role permissions on the server, configure backups, and set an explicit allowed-origin list. The current role and actor fields are demonstration values, not production security.
 
-The existing web demonstration stores its own sample workspace in browser `localStorage`. Connecting it to this shared API is Phase 2 work; until then, the browser demo and backend JSON store are separate data sources.
+The web app caches its last workspace snapshot in browser `localStorage` for offline access. With the backend running, API records are the shared source for leave, employee, policy, holiday, user-role, settings, notification, and audit changes. Backup and restore currently operate on the browser snapshot. The mobile app caches employee and leave data with AsyncStorage and syncs request submissions through the same API when online.
 
 ## Deployment outline
 
