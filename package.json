@@ -1,11 +1,10 @@
 {
   "name": "leave-planner-pro",
   "private": true,
-  "workspaces": ["web", "backend", "mobile"],
+  "workspaces": ["backend"],
   "scripts": {
-    "dev": "npm run dev --workspace web",
+    "dev": "npm run dev --workspace backend",
     "dev:backend": "npm run dev --workspace backend",
-    "build": "npm run build --workspace web",
-    "typecheck": "npm run typecheck --workspace web && npm run typecheck --workspace backend"
+    "typecheck": "npm run typecheck --workspace backend"
   }
 }
