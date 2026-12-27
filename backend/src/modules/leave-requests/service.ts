@@ -1,6 +1,6 @@
 import { listRecords } from '../../shared/store.js';
 
-export async function checkLeaveDates(employeeId: string, start: string, end: string) {
+export async function checkLeaveDates(employeeId: string, start: string, end: string, halfDay = false) {
   if (end < start) return { valid: false as const, error: 'End date must be on or after start date' };
   const leaves = await listRecords('leaveRequests');
   const overlaps = leaves.some((item) => item.employeeId === employeeId && item.status !== 'Rejected' && String(item.start) <= end && String(item.end) >= start);
@@ -11,5 +11,7 @@ export async function checkLeaveDates(employeeId: string, start: string, end: st
     const key = date.toISOString().slice(0, 10);
     if (date.getDay() !== 0 && date.getDay() !== 6 && !holidays.has(key)) workingDays++;
   }
+  if (workingDays === 0) return { valid: false as const, error: 'The selected range has no working days' };
+  if (halfDay) workingDays = Math.max(0.5, workingDays - 0.5);
   return { valid: true as const, workingDays };
 }
