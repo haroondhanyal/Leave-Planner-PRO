@@ -1,0 +1,1 @@
+{"name":"leave-planner-backend","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"tsx watch src/server.ts","start":"tsx src/server.ts","typecheck":"tsc --noEmit"},"dependencies":{"cors":"latest","express":"latest","zod":"latest"},"devDependencies":{"@types/cors":"latest","@types/express":"latest","@types/node":"latest","tsx":"latest","typescript":"latest"}}

@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { createCrudRouter } from '../../shared/crud-router.js';
+import { createRecord } from '../../shared/store.js';
+import { checkLeaveDates } from './service.js';
+export const leaveRequestsRouter = Router();
+const requestSchema = z.object({ employeeId: z.string().min(1), type: z.string().min(1), start: z.string().date(), end: z.string().date(), reason: z.string().trim().min(1) });
+leaveRequestsRouter.post('/validate', async (req, res, next) => { try { const parsed = requestSchema.safeParse(req.body); if (!parsed.success) return res.status(400).json({ error: 'Invalid leave request', details: parsed.error.flatten() }); const result = await checkLeaveDates(parsed.data.employeeId, parsed.data.start, parsed.data.end); if (!result.valid) return res.status(409).json({ error: result.error }); res.json(result); } catch (error) { next(error); } });
+leaveRequestsRouter.post('/submit', async (req, res, next) => { try { const parsed = requestSchema.safeParse(req.body); if (!parsed.success) return res.status(400).json({ error: 'Invalid leave request', details: parsed.error.flatten() }); const validation = await checkLeaveDates(parsed.data.employeeId, parsed.data.start, parsed.data.end); if (!validation.valid) return res.status(409).json({ error: validation.error }); const item = await createRecord('leaveRequests', { ...parsed.data, days: validation.workingDays, status: 'Pending' }); res.status(201).json(item); } catch (error) { next(error); } });
+leaveRequestsRouter.use('/', createCrudRouter('leaveRequests'));
