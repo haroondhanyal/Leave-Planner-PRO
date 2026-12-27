@@ -2,7 +2,7 @@
 
 **A clear, reliable leave planning workspace for employees, managers, and HR teams.**
 
-[Project repository](https://github.com/haroondhanyal/Leave-Planner-PRO) · **Live app:** _deployment URL will be added after the web branch is deployed._
+[Project repository](https://github.com/haroondhanyal/Leave-Planner-PRO) · [Local web app](http://localhost:5173) · **Live deployment:** _URL pending deployment._
 
 Leave Planner Pro is being delivered in three phases. This repository keeps one shared API/backend and independent web and mobile clients. The project is designed around the supplied leave calendar and request screen references, with a clean enterprise workspace, readable leave status colors, and a simple path through employee leave requests.
 
@@ -11,7 +11,7 @@ Leave Planner Pro is being delivered in three phases. This repository keeps one 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | **1 — Backend foundation** | Shared API, simple persistent local data store, validation, leave request and approval routes, and separate module folders for each screen area. | Implemented locally |
-| **2 — Web application** | Complete responsive web app, professional logo/brand, dashboard, leave workflows, calendar, admin screens, reports, and connection to the shared API. | Planned |
+| **2 — Web application** | Responsive frontend screens, professional brand artwork, startup splash, dashboard, leave workflows, calendar, admin screens, and reports. Shared API connection remains a follow-up. | In progress |
 | **3 — Mobile application** | Independent Expo app, mobile-first leave request and calendar flows, connected to the same API. | Planned |
 
 ## Repository layout
@@ -38,6 +38,16 @@ The repository has four branches:
 - [`mobile`](https://github.com/haroondhanyal/Leave-Planner-PRO/tree/mobile) keeps the mobile project folder.
 
 Each branch keeps this same root README. The three app branches contain only their app folder, so their changes stay separate while `main` remains the integrated project view.
+
+## Phase 2: web application screens
+
+The web workspace now has dedicated navigation screens for:
+
+- Overview dashboard, My leave, Apply for leave, My calendar, Leave requests, and Approvals.
+- Employee directory, Employee profile, Team availability, Leave balances, Public holidays, and Leave policies.
+- Reports, Notifications, Audit logs, User management, Organization settings, Backup & restore, and Help & documentation.
+
+The left navigation follows the supplied enterprise calendar reference. The custom `web/public/leaveplanner-logo.svg` is used in the sidebar and organization screen; the startup splash displays the same large logo with an animated loading indicator. The sidebar logo links to the project repository. Run the web app locally at `http://localhost:5173`.
 
 ## Phase 1: shared backend
 
