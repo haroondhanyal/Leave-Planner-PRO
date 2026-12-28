@@ -59,6 +59,8 @@ The local demo starts with nine employees across Design, Engineering, Finance, P
 
 The module screens use that same dataset: the overview charts summarize approved leave days, request lists show their real statuses, team availability and calendars use the leave dates, leave balances subtract approved days, reports group activity by department, and notification/audit views use the request history as demo activity. Employee profiles, role assignment, and account login are linked to the same employee records. New local demo records were added without replacing existing request decisions.
 
+The dashboard month arrows navigate the calendar, chart controls switch between year and quarter, and the category control switches between approved day totals and request counts. Leave request forms preview working days using the configured work week and public holidays. HR can add/remove custom holidays, update policy allowances, manage balances, and assign user roles. The workspace backup now exports and restores employees, leave history, roles, holidays, policies, and organization preferences together; account passwords are left out of backup files.
+
 Use `sofia.chen@northstar.studio` with password `leavepro` for the HR demo, or `arjun@company.com` with `leavepro` for the employee demo. HR can assign another role from **User management**. Newly added employee accounts start with the demo password `leavepro`; each account can update it from **Account & preferences → Security**.
 
 ## Phase 3: mobile application
