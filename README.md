@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/haroondhanyal/Leave-Planner-PRO/main/web/public/leaveplanner-logo.svg" alt="Leave Planner Pro — leave and people operations" width="520" />
+  <img src="https://raw.githubusercontent.com/haroondhanyal/Leave-Planner-PRO/main/web/public/leaveplanner-logo.svg" alt="Leave Planner Pro — leave and people operations" width="560" />
   <p><strong>Leave, people, and team availability — together in one workspace.</strong></p>
   <p><a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/main">Main</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/web">Web</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/mobile">Mobile</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/backend">Backend</a></p>
 </div>
@@ -49,7 +49,7 @@ The web workspace now has dedicated navigation screens for:
 - Employee directory, Employee profile, Team availability, Leave balances, Public holidays, and Leave policies.
 - Reports, Notifications, Audit logs, User management, Organization settings, Backup & restore, and Help & documentation.
 
-The left navigation follows the supplied enterprise calendar reference. The custom `web/public/leaveplanner-logo.svg` is used in the sidebar, browser tab icon, and organization screen; the startup splash displays the same large logo with an animated loading indicator. The sidebar logo links to the project repository. Run the web app locally at `http://localhost:5173`.
+The left navigation follows the supplied enterprise calendar reference. The custom `web/public/leaveplanner-logo.svg` is used in the sidebar, sign-in screens, splash, and organization screen; a separate high-contrast square `web/public/leaveplanner-icon.svg` keeps the browser tab and Apple touch icon readable at small sizes; the startup splash displays the same large logo with an animated loading indicator. The sidebar logo links to the project repository. Run the web app locally at `http://localhost:5173`.
 
 When the API is running, the web client loads and saves employees, leave requests, approvals, holidays, leave policies, balances, roles, organization settings, notifications, and audit events through that shared service. If the API is unavailable, the demo opens with its local browser cache and labels that mode in the header.
 

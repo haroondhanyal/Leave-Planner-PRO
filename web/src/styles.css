@@ -124,3 +124,11 @@
 .signin-card .signin-account-hint{overflow-wrap:anywhere}
 @media(max-width:520px){.signin-page{padding:12px;background:linear-gradient(155deg,#f1f2fb,#f9fafe 55%,#edf5f3)}.signin-page::before{width:110vw;left:-62vw;top:-20vh}.signin-page::after{width:95vw;right:-52vw;bottom:-17vh}.signin-card{width:100%;max-height:calc(100svh - 24px);padding:21px 17px;border-radius:16px;gap:10px}.signin-card>img{width:min(205px,70%);max-height:68px}.signin-card h1{font-size:22px}.auth-tabs button{white-space:normal;line-height:1.2;min-height:38px;padding:5px 3px}.signin-mode-picker{gap:6px}.signin-mode-picker button{min-height:54px;padding:7px}}
 @media(max-height:680px){.signin-page{place-items:start center;padding-top:12px;padding-bottom:12px}.signin-card{max-height:calc(100svh - 24px);gap:9px;padding-top:18px;padding-bottom:18px}.signin-card>img{max-height:52px;width:185px}.signin-card h1{font-size:21px}}
+/* Leave Planner brand backdrop for all three auth routes. */
+.signin-page{background:radial-gradient(ellipse at 12% 18%,rgba(103,96,207,.22),transparent 36%),radial-gradient(ellipse at 90% 82%,rgba(73,183,147,.18),transparent 33%),linear-gradient(135deg,#eeeffb 0%,#f8f9fd 52%,#edf6f3 100%)}
+.signin-page::before{width:min(64vw,800px);left:-27vw;top:-42vh;background:radial-gradient(circle,rgba(93,86,190,.2),rgba(109,102,212,.08) 42%,transparent 70%)}
+.signin-page::after{width:min(52vw,640px);right:-21vw;bottom:-38vh;background:radial-gradient(circle,rgba(64,178,138,.2),rgba(64,178,138,.07) 45%,transparent 72%)}
+.signin-page .signin-card{border-color:rgba(218,220,237,.95);background:rgba(255,255,255,.96)}
+.signin-page .signin-card::after{content:"PEOPLE OPERATIONS  ·  LEAVE PLANNING";align-self:center;margin-top:1px;color:#9a9db0;font-size:8px;font-weight:700;letter-spacing:1.15px}
+.signin-card>img{width:min(280px,78%);max-height:88px;object-position:left center}
+@media(max-width:520px){.signin-card>img{width:min(235px,78%);max-height:72px}}
