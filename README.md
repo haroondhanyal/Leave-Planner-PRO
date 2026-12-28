@@ -53,6 +53,12 @@ The left navigation follows the supplied enterprise calendar reference. The cust
 
 ### Web screen tour
 
+#### Product screenshots
+
+![Leave Planner Pro sign-in page](web/public/screenshots/sign-in.png)
+
+*Branded access page captured from the running web app.*
+
 | Area | Screens and main content |
 | --- | --- |
 | Access | Branded sign-in with HR/employee access choice, account request, forgot-password guidance, show/hide password, demo account tips, and validation feedback. |
