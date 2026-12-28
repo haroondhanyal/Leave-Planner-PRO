@@ -55,36 +55,156 @@ The left navigation follows the supplied enterprise calendar reference. The cust
 
 #### Product screenshots
 
+Screenshots below were captured from the running web app at a 1440 px desktop viewport. Open each module to see its complete screen.
+
 ![Leave Planner Pro sign-in page](web/public/screenshots/sign-in.png)
 
-*Branded access page captured from the running web app.*
+*Sign in, employee account request, and forgot-password guidance.*
 
-| Workspace overview | Employee self-service |
-| --- | --- |
-| ![Overview dashboard](web/public/screenshots/overview.png) | ![Employee leave panel](web/public/screenshots/employee.png) |
+<details>
+<summary><strong>Overview dashboard</strong> — Workspace overview, team totals, leave chart, category breakdown, recent requests, and month calendar.</summary>
 
-| People directory | Reports and insights |
-| --- | --- |
-| ![People module](web/public/screenshots/people.png) | ![Insights module](web/public/screenshots/insights.png) |
+![Overview dashboard screen](web/public/screenshots/modules/overview.png)
 
-| Administration and access |
-| --- |
-| ![Administration module](web/public/screenshots/admin.png) |
+</details>
 
-These are screenshots of the running desktop web app. The pages share the same leave records and employee demo data described below. The interface also has responsive layouts for tablet and mobile widths; screenshot captures above use a desktop viewport.
+<details>
+<summary><strong>My leave</strong> — Employee balance, pending count, year-to-date days, and personal request history.</summary>
 
-| Area | Screens and main content |
-| --- | --- |
-| Access | Branded sign-in with HR/employee access choice, account request, forgot-password guidance, show/hide password, demo account tips, and validation feedback. |
-| Workspace | Overview metrics, approved leave charts, category breakdown, recent requests, and a navigable monthly availability calendar. |
-| Employee self-service | My leave balance and history, request form with working-day preview, personal calendar, and employee profile. |
-| People | Employee directory and editor, team availability filters, organization holidays, and leave balances with HR adjustments. |
-| Insights | Leave reports and export, request notifications, and audit activity. |
-| Administration | Role assignment, workspace settings, leave policy editor, and complete workspace backup/restore. |
-| Preferences | Account profile, password controls, 10 interface color modes, 6 visual models, and 20 accent colors. |
+![My leave screen](web/public/screenshots/modules/my-leave.png)
 
-Layouts adapt the sidebar, cards, forms, tables, calendars, and dialogs for narrow screens. Wide data tables scroll horizontally on small viewports; card-based modules stack into one column. Open `http://localhost:5173` after starting the web dev server to inspect screens at desktop and mobile widths.
+</details>
 
+<details>
+<summary><strong>Apply for leave</strong> — Leave request entry point and the three-step submission flow.</summary>
+
+![Apply for leave screen](web/public/screenshots/modules/apply-for-leave.png)
+
+</details>
+
+<details>
+<summary><strong>My calendar</strong> — Monthly view of personal/team leave events.</summary>
+
+![My calendar screen](web/public/screenshots/modules/my-calendar.png)
+
+</details>
+
+<details>
+<summary><strong>Leave requests</strong> — Request status and history table.</summary>
+
+![Leave requests screen](web/public/screenshots/modules/leave-requests.png)
+
+</details>
+
+<details>
+<summary><strong>Approvals</strong> — Pending request review queue.</summary>
+
+![Approvals screen](web/public/screenshots/modules/approvals.png)
+
+</details>
+
+<details>
+<summary><strong>Employee directory</strong> — People cards and directory actions.</summary>
+
+![Employee directory screen](web/public/screenshots/modules/employees.png)
+
+</details>
+
+<details>
+<summary><strong>Employee profile</strong> — Employee details and leave history.</summary>
+
+![Employee profile screen](web/public/screenshots/modules/employee-profile.png)
+
+</details>
+
+<details>
+<summary><strong>Team availability</strong> — Upcoming absences and department filter.</summary>
+
+![Team availability screen](web/public/screenshots/modules/team-availability.png)
+
+</details>
+
+<details>
+<summary><strong>Leave balances</strong> — Annual entitlements, usage, remaining days, and HR adjustment controls.</summary>
+
+![Leave balances screen](web/public/screenshots/modules/leave-balances.png)
+
+</details>
+
+<details>
+<summary><strong>Public holidays</strong> — Holiday calendar and HR add/remove controls.</summary>
+
+![Public holidays screen](web/public/screenshots/modules/public-holidays.png)
+
+</details>
+
+<details>
+<summary><strong>Leave policies</strong> — Leave categories and annual allowance settings.</summary>
+
+![Leave policies screen](web/public/screenshots/modules/leave-policies.png)
+
+</details>
+
+<details>
+<summary><strong>Reports</strong> — Organization leave summary and report export.</summary>
+
+![Reports screen](web/public/screenshots/modules/reports.png)
+
+</details>
+
+<details>
+<summary><strong>Notifications</strong> — Leave decision and request notifications.</summary>
+
+![Notifications screen](web/public/screenshots/modules/notifications.png)
+
+</details>
+
+<details>
+<summary><strong>Audit logs</strong> — Recorded workspace and leave activity.</summary>
+
+![Audit logs screen](web/public/screenshots/modules/audit-logs.png)
+
+</details>
+
+<details>
+<summary><strong>User management</strong> — Employee role assignment and access state.</summary>
+
+![User management screen](web/public/screenshots/modules/user-management.png)
+
+</details>
+
+<details>
+<summary><strong>Organization settings</strong> — Workspace identity, working week, and leave year preferences.</summary>
+
+![Organization settings screen](web/public/screenshots/modules/organization-settings.png)
+
+</details>
+
+<details>
+<summary><strong>Backup & restore</strong> — Workspace export/restore and demo reset.</summary>
+
+![Backup & restore screen](web/public/screenshots/modules/backup-restore.png)
+
+</details>
+
+<details>
+<summary><strong>Help & documentation</strong> — Guidance for leave, policies, roles, and app usage.</summary>
+
+![Help & documentation screen](web/public/screenshots/modules/help-documentation.png)
+
+</details>
+
+### Main workflows
+
+**Employee:** Sign in with employee access → review My leave → submit a request → track status in Leave requests/Notifications → check dates on My calendar.
+
+**HR administrator:** Sign in with Admin / HR → manage employees → assign roles in User management → configure policies and holidays → review Approvals → inspect Reports and Audit logs → export a workspace backup.
+
+**Request calculation:** Pick dates and leave category → app previews working days based on configured work week and holidays → submit → manager/HR reviews → status updates in requests and notifications.
+
+**Responsive behavior:** Sidebar collapses on smaller widths; cards and forms stack; wide tables scroll horizontally; dialogs and account menus stay within viewport. The captured screenshots use a desktop viewport.
+
+For local setup and demo credentials, see [Local development](#local-development) and [Demo workspace data](#demo-workspace-data).
 When the API is running, the web client loads and saves employees, leave requests, approvals, holidays, leave policies, balances, roles, organization settings, notifications, and audit events through that shared service. If the API is unavailable, the demo opens with its local browser cache and labels that mode in the header.
 
 ### Demo workspace data
