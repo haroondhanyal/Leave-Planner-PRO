@@ -59,6 +59,20 @@ The left navigation follows the supplied enterprise calendar reference. The cust
 
 *Branded access page captured from the running web app.*
 
+| Workspace overview | Employee self-service |
+| --- | --- |
+| ![Overview dashboard](web/public/screenshots/overview.png) | ![Employee leave panel](web/public/screenshots/employee.png) |
+
+| People directory | Reports and insights |
+| --- | --- |
+| ![People module](web/public/screenshots/people.png) | ![Insights module](web/public/screenshots/insights.png) |
+
+| Administration and access |
+| --- |
+| ![Administration module](web/public/screenshots/admin.png) |
+
+These are screenshots of the running desktop web app. The pages share the same leave records and employee demo data described below. The interface also has responsive layouts for tablet and mobile widths; screenshot captures above use a desktop viewport.
+
 | Area | Screens and main content |
 | --- | --- |
 | Access | Branded sign-in with HR/employee access choice, account request, forgot-password guidance, show/hide password, demo account tips, and validation feedback. |
