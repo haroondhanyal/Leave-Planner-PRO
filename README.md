@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/haroondhanyal/Leave-Planner-PRO/main/web/public/leaveplanner-logo.svg" alt="Leave Planner Pro — leave and people operations" width="560" />
+  <img src="web/public/leaveplanner-logo.svg" alt="Leave Planner Pro — leave and people operations" width="560" />
   <p><strong>Leave, people, and team availability — together in one workspace.</strong></p>
   <p><a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/main">Main</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/web">Web</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/mobile">Mobile</a> · <a href="https://github.com/haroondhanyal/Leave-Planner-PRO/tree/backend">Backend</a></p>
 </div>
@@ -53,146 +53,62 @@ The left navigation follows the supplied enterprise calendar reference. The cust
 
 ### Web screen tour
 
-#### Product screenshots
+#### All web screen screenshots
 
-Screenshots below were captured from the running web app at a 1440 px desktop viewport. Open each module to see its complete screen.
+Every image below is a direct screenshot of that module in the running web app (desktop viewport). The complete gallery is visible on the main branch README; images are not hidden inside collapsible sections.
 
-![Leave Planner Pro sign-in page](web/public/screenshots/sign-in.png)
+<table><tr><td colspan="2"><strong>Sign in · Create account · Forgot password</strong><br/><img src="web/public/screenshots/sign-in.png" alt="Leave Planner Pro sign in, create account and forgot password page" width="100%"/></td></tr>
+<tr>
+<td><strong>Overview dashboard</strong><br/><img src="web/public/screenshots/modules/overview.png" alt="Overview dashboard module screenshot" width="100%"/></td>
+<td><strong>My leave</strong><br/><img src="web/public/screenshots/modules/my-leave.png" alt="My leave module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Apply for leave</strong><br/><img src="web/public/screenshots/modules/apply-for-leave.png" alt="Apply for leave module screenshot" width="100%"/></td>
+<td><strong>My calendar</strong><br/><img src="web/public/screenshots/modules/my-calendar.png" alt="My calendar module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Leave requests</strong><br/><img src="web/public/screenshots/modules/leave-requests.png" alt="Leave requests module screenshot" width="100%"/></td>
+<td><strong>Approvals</strong><br/><img src="web/public/screenshots/modules/approvals.png" alt="Approvals module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Employee directory</strong><br/><img src="web/public/screenshots/modules/employees.png" alt="Employee directory module screenshot" width="100%"/></td>
+<td><strong>Employee profile</strong><br/><img src="web/public/screenshots/modules/employee-profile.png" alt="Employee profile module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Team availability</strong><br/><img src="web/public/screenshots/modules/team-availability.png" alt="Team availability module screenshot" width="100%"/></td>
+<td><strong>Leave balances</strong><br/><img src="web/public/screenshots/modules/leave-balances.png" alt="Leave balances module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Public holidays</strong><br/><img src="web/public/screenshots/modules/public-holidays.png" alt="Public holidays module screenshot" width="100%"/></td>
+<td><strong>Leave policies</strong><br/><img src="web/public/screenshots/modules/leave-policies.png" alt="Leave policies module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Reports</strong><br/><img src="web/public/screenshots/modules/reports.png" alt="Reports module screenshot" width="100%"/></td>
+<td><strong>Notifications</strong><br/><img src="web/public/screenshots/modules/notifications.png" alt="Notifications module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Audit logs</strong><br/><img src="web/public/screenshots/modules/audit-logs.png" alt="Audit logs module screenshot" width="100%"/></td>
+<td><strong>User management</strong><br/><img src="web/public/screenshots/modules/user-management.png" alt="User management module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Organization settings</strong><br/><img src="web/public/screenshots/modules/organization-settings.png" alt="Organization settings module screenshot" width="100%"/></td>
+<td><strong>Backup & restore</strong><br/><img src="web/public/screenshots/modules/backup-restore.png" alt="Backup & restore module screenshot" width="100%"/></td>
+</tr>
+<tr>
+<td><strong>Help & documentation</strong><br/><img src="web/public/screenshots/modules/help-documentation.png" alt="Help & documentation module screenshot" width="100%"/></td>
+<td></td>
+</tr>
+</table>
 
-*Sign in, employee account request, and forgot-password guidance.*
+#### Screen flow
 
-<details>
-<summary><strong>Overview dashboard</strong> — Workspace overview, team totals, leave chart, category breakdown, recent requests, and month calendar.</summary>
+**Employee:** Sign in → My leave → Apply for leave → Leave requests / Notifications → My calendar → Employee profile.
 
-![Overview dashboard screen](web/public/screenshots/modules/overview.png)
+**HR administrator:** Overview → Employees / Employee profile → User management → Leave policies / Public holidays → Approvals → Reports / Audit logs → Organization settings → Backup & restore.
 
-</details>
+**Request lifecycle:** Choose employee and category → select dates → preview working-day count with work-week and holiday rules → submit → manager/HR approval → employee sees the updated status and notification.
 
-<details>
-<summary><strong>My leave</strong> — Employee balance, pending count, year-to-date days, and personal request history.</summary>
-
-![My leave screen](web/public/screenshots/modules/my-leave.png)
-
-</details>
-
-<details>
-<summary><strong>Apply for leave</strong> — Leave request entry point and the three-step submission flow.</summary>
-
-![Apply for leave screen](web/public/screenshots/modules/apply-for-leave.png)
-
-</details>
-
-<details>
-<summary><strong>My calendar</strong> — Monthly view of personal/team leave events.</summary>
-
-![My calendar screen](web/public/screenshots/modules/my-calendar.png)
-
-</details>
-
-<details>
-<summary><strong>Leave requests</strong> — Request status and history table.</summary>
-
-![Leave requests screen](web/public/screenshots/modules/leave-requests.png)
-
-</details>
-
-<details>
-<summary><strong>Approvals</strong> — Pending request review queue.</summary>
-
-![Approvals screen](web/public/screenshots/modules/approvals.png)
-
-</details>
-
-<details>
-<summary><strong>Employee directory</strong> — People cards and directory actions.</summary>
-
-![Employee directory screen](web/public/screenshots/modules/employees.png)
-
-</details>
-
-<details>
-<summary><strong>Employee profile</strong> — Employee details and leave history.</summary>
-
-![Employee profile screen](web/public/screenshots/modules/employee-profile.png)
-
-</details>
-
-<details>
-<summary><strong>Team availability</strong> — Upcoming absences and department filter.</summary>
-
-![Team availability screen](web/public/screenshots/modules/team-availability.png)
-
-</details>
-
-<details>
-<summary><strong>Leave balances</strong> — Annual entitlements, usage, remaining days, and HR adjustment controls.</summary>
-
-![Leave balances screen](web/public/screenshots/modules/leave-balances.png)
-
-</details>
-
-<details>
-<summary><strong>Public holidays</strong> — Holiday calendar and HR add/remove controls.</summary>
-
-![Public holidays screen](web/public/screenshots/modules/public-holidays.png)
-
-</details>
-
-<details>
-<summary><strong>Leave policies</strong> — Leave categories and annual allowance settings.</summary>
-
-![Leave policies screen](web/public/screenshots/modules/leave-policies.png)
-
-</details>
-
-<details>
-<summary><strong>Reports</strong> — Organization leave summary and report export.</summary>
-
-![Reports screen](web/public/screenshots/modules/reports.png)
-
-</details>
-
-<details>
-<summary><strong>Notifications</strong> — Leave decision and request notifications.</summary>
-
-![Notifications screen](web/public/screenshots/modules/notifications.png)
-
-</details>
-
-<details>
-<summary><strong>Audit logs</strong> — Recorded workspace and leave activity.</summary>
-
-![Audit logs screen](web/public/screenshots/modules/audit-logs.png)
-
-</details>
-
-<details>
-<summary><strong>User management</strong> — Employee role assignment and access state.</summary>
-
-![User management screen](web/public/screenshots/modules/user-management.png)
-
-</details>
-
-<details>
-<summary><strong>Organization settings</strong> — Workspace identity, working week, and leave year preferences.</summary>
-
-![Organization settings screen](web/public/screenshots/modules/organization-settings.png)
-
-</details>
-
-<details>
-<summary><strong>Backup & restore</strong> — Workspace export/restore and demo reset.</summary>
-
-![Backup & restore screen](web/public/screenshots/modules/backup-restore.png)
-
-</details>
-
-<details>
-<summary><strong>Help & documentation</strong> — Guidance for leave, policies, roles, and app usage.</summary>
-
-![Help & documentation screen](web/public/screenshots/modules/help-documentation.png)
-
-</details>
+**Responsive layout:** The desktop screenshots show full navigation and tables. On smaller viewports, the sidebar becomes a drawer, cards/forms stack, tables scroll horizontally, and modals stay within the viewport.
 
 ### Main workflows
 
