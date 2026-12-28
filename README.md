@@ -51,6 +51,20 @@ The web workspace now has dedicated navigation screens for:
 
 The left navigation follows the supplied enterprise calendar reference. The custom `web/public/leaveplanner-logo.svg` is used in the sidebar, sign-in screens, splash, and organization screen; a separate high-contrast square `web/public/leaveplanner-icon.svg` keeps the browser tab and Apple touch icon readable at small sizes; the startup splash displays the same large logo with an animated loading indicator. The sidebar logo links to the project repository. Run the web app locally at `http://localhost:5173`.
 
+### Web screen tour
+
+| Area | Screens and main content |
+| --- | --- |
+| Access | Branded sign-in with HR/employee access choice, account request, forgot-password guidance, show/hide password, demo account tips, and validation feedback. |
+| Workspace | Overview metrics, approved leave charts, category breakdown, recent requests, and a navigable monthly availability calendar. |
+| Employee self-service | My leave balance and history, request form with working-day preview, personal calendar, and employee profile. |
+| People | Employee directory and editor, team availability filters, organization holidays, and leave balances with HR adjustments. |
+| Insights | Leave reports and export, request notifications, and audit activity. |
+| Administration | Role assignment, workspace settings, leave policy editor, and complete workspace backup/restore. |
+| Preferences | Account profile, password controls, 10 interface color modes, 6 visual models, and 20 accent colors. |
+
+Layouts adapt the sidebar, cards, forms, tables, calendars, and dialogs for narrow screens. Wide data tables scroll horizontally on small viewports; card-based modules stack into one column. Open `http://localhost:5173` after starting the web dev server to inspect screens at desktop and mobile widths.
+
 When the API is running, the web client loads and saves employees, leave requests, approvals, holidays, leave policies, balances, roles, organization settings, notifications, and audit events through that shared service. If the API is unavailable, the demo opens with its local browser cache and labels that mode in the header.
 
 ### Demo workspace data
